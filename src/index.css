@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-brand px-8 py-4 text-base font-semibold text-cream shadow-brand transition-all duration-200 hover:bg-brand-dark hover:shadow-brand-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-brand/30 bg-transparent px-8 py-4 text-base font-semibold text-brand transition-all duration-200 hover:border-brand hover:bg-brand/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24;
+  }
+
+  .section-container {
+    @apply mx-auto max-w-6xl;
+  }
+
+  /* Zona de copy del hero: padding alineado al brazo de la L (w/h-16 → sm:w/h-20) */
+  .hero-copy {
+    @apply relative z-10 max-w-xl pl-[4.25rem] pr-2 pt-[4.25rem] sm:pl-[5.25rem] sm:pr-4 sm:pt-[5.25rem];
+  }
+
+  .hero-animate {
+    @apply opacity-0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-animate {
+      animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-animate-delay {
+      animation-delay: 0.12s;
+    }
+
+    .hero-animate-delay-2 {
+      animation-delay: 0.22s;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-animate {
+      @apply opacity-100;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,20 @@
+# Dependencies & build
+node_modules
+dist
+dist-ssr
+.vite
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Cursor hub (local agent config; not part of the public app)
+.cursor
